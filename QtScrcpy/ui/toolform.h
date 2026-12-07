@@ -1,3 +1,4 @@
+#include <QMouseEvent>
 #ifndef TOOLFORM_H
 #define TOOLFORM_H
 
@@ -25,10 +26,9 @@ public:
     bool isHost();
 
 protected:
-    void mousePressEvent(QMouseEvent *event);
-    void mouseReleaseEvent(QMouseEvent *event);
-    void mouseMoveEvent(QMouseEvent *event);
-
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
     void showEvent(QShowEvent *event);
     void hideEvent(QHideEvent *event);
 
