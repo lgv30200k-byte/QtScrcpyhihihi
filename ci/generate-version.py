@@ -1,20 +1,6 @@
-import sys
 import os
 
-if __name__ == '__main__':
-    p = os.popen('git rev-list --tags --max-count=1')
-    commit = p.read()
-    p.close()
-
-    p = os.popen('git describe --tags ' + commit)
-    tag = p.read()
-    p.close()
-
-    # print('get tag:', tag)
-
-    version = str(tag[1:])
-    version_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "../QtScrcpy/appversion"))
-    file=open(version_file, 'w')
-    file.write(version)
-    file.close()
-    sys.exit(0)
+version_file = os.path.join(os.path.dirname(__file__), "..", "QtScrcpy", "appversion")
+with open(version_file, "w", encoding="utf-8") as f:
+    f.write("4.2.1")
+print("Generated version: 4.2.1")
