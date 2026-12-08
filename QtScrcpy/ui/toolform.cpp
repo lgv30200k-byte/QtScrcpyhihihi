@@ -136,31 +136,17 @@ void ToolForm::updateGroupControl()
 
 void ToolForm::mousePressEvent(QMouseEvent *event)
 {
-    if (event->button() == Qt::LeftButton) {
-#if (QT_VERSION < QT_VERSION_CHECK(6, 0, 0))
-        m_dragPosition = event->globalPos() - frameGeometry().topLeft();
-#else
-        m_dragPosition = event->globalPosition().toPoint() - frameGeometry().topLeft();
-#endif
-        event->accept();
-    }
+    QWidget::mousePressEvent(event);
 }
 
 void ToolForm::mouseReleaseEvent(QMouseEvent *event)
 {
-    Q_UNUSED(event)
+    QWidget::mouseReleaseEvent(event);
 }
 
 void ToolForm::mouseMoveEvent(QMouseEvent *event)
 {
-    if (event->buttons() & Qt::LeftButton) {
-#if (QT_VERSION < QT_VERSION_CHECK(6, 0, 0))
-        move(event->globalPos() - m_dragPosition);
-#else
-        move(event->globalPosition().toPoint() - m_dragPosition);
-#endif
-        event->accept();
-    }
+    QWidget::mouseMoveEvent(event);
 }
 
 void ToolForm::showEvent(QShowEvent *event)
@@ -351,18 +337,4 @@ void ToolForm::on_clipboardBtn_clicked()
         return;
     }
     device->requestDeviceClipboard();
-}
-void ToolForm::mousePressEvent(QMouseEvent *event)
-{
-    QWidget::mousePressEvent(event);
-}
-
-void ToolForm::mouseMoveEvent(QMouseEvent *event)
-{
-    QWidget::mouseMoveEvent(event);
-}
-
-void ToolForm::mouseReleaseEvent(QMouseEvent *event)
-{
-    QWidget::mouseReleaseEvent(event);
 }
