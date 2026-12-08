@@ -1,3 +1,4 @@
+#include <QVBoxLayout>
 #include <QDebug>
 #include <QHideEvent>
 #include <QMouseEvent>
@@ -12,12 +13,48 @@
 ToolForm::ToolForm(QWidget *adsorbWidget, AdsorbPositions adsorbPos) : MagneticWidget(adsorbWidget, adsorbPos), ui(new Ui::ToolForm)
 {
     ui->setupUi(this);
+    {
+    // 1. Bỏ (ẩn và vô hiệu hóa) nút Group
+    if (ui->groupControlBtn) {
+        ui->groupControlBtn->hide();
+        ui->groupControlBtn->setEnabled(false);
+    }
+
+    // 2. Đặt nút Home, nút Lùi (returnBtn), nút Đa nhiệm (appSwitchBtn) xuống phía dưới cùng
+    if (QVBoxLayout *vLayout = qobject_cast<QVBoxLayout *>(layout())) {
+        vLayout->removeWidget(ui->homeBtn);
+        vLayout->removeWidget(ui->returnBtn);
+        vLayout->removeWidget(ui->appSwitchBtn);
+
+        vLayout->addWidget(ui->homeBtn);
+        vLayout->addWidget(ui->returnBtn);
+        vLayout->addWidget(ui->appSwitchBtn);
+    }
+}
     setWindowFlags(windowFlags() | Qt::FramelessWindowHint);
     //setWindowFlags(windowFlags() & ~Qt::WindowMinMaxButtonsHint);
 
     updateGroupControl();
 
     initStyle();
+    {
+    // 1. Bỏ (ẩn và vô hiệu hóa) nút Group
+    if (ui->groupControlBtn) {
+        ui->groupControlBtn->hide();
+        ui->groupControlBtn->setEnabled(false);
+    }
+
+    // 2. Đặt nút Home, nút Lùi (returnBtn), nút Đa nhiệm (appSwitchBtn) xuống phía dưới cùng
+    if (QVBoxLayout *vLayout = qobject_cast<QVBoxLayout *>(layout())) {
+        vLayout->removeWidget(ui->homeBtn);
+        vLayout->removeWidget(ui->returnBtn);
+        vLayout->removeWidget(ui->appSwitchBtn);
+
+        vLayout->addWidget(ui->homeBtn);
+        vLayout->addWidget(ui->returnBtn);
+        vLayout->addWidget(ui->appSwitchBtn);
+    }
+  }
 }
 
 ToolForm::~ToolForm()
@@ -314,4 +351,18 @@ void ToolForm::on_clipboardBtn_clicked()
         return;
     }
     device->requestDeviceClipboard();
+}
+void ToolForm::mousePressEvent(QMouseEvent *event)
+{
+    QWidget::mousePressEvent(event);
+}
+
+void ToolForm::mouseMoveEvent(QMouseEvent *event)
+{
+    QWidget::mouseMoveEvent(event);
+}
+
+void ToolForm::mouseReleaseEvent(QMouseEvent *event)
+{
+    QWidget::mouseReleaseEvent(event);
 }
